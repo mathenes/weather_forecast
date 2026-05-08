@@ -19,7 +19,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Fri, 08 May 2026 01:30:21 GMT
+      - Fri, 08 May 2026 02:57:45 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -40,7 +40,7 @@ http_interactions:
       Cache-Control:
       - public, max-age=180
       X-Weatherapi-Qpm-Left:
-      - '999961'
+      - '999936'
       X-Cache:
       - MISS
       Cdn-Proxyver:
@@ -50,13 +50,13 @@ http_interactions:
       Cdn-Requestpullcode:
       - '200'
       Cdn-Cachedat:
-      - 05/08/2026 01:30:21
+      - 05/08/2026 02:56:19
       Cdn-Edgestorageid:
       - '1156'
       Cdn-Requestid:
-      - 74c9ee36393f282bcc169eebd497ffd2
+      - 903c23f79b7c50c2ba6a103d6e05a78a
       Cdn-Cache:
-      - MISS
+      - HIT
       Cdn-Status:
       - '200'
       Cdn-Requesttime:
@@ -65,7 +65,7 @@ http_interactions:
       encoding: ASCII-8BIT
       string: '[{"id":4004034,"name":"New York","region":"New York","country":"USA
         United States of America","lat":40.75,"lon":-74.0,"url":"new-york-new-york-usa-united-states-of-america"}]'
-  recorded_at: Fri, 08 May 2026 01:30:20 GMT
+  recorded_at: Fri, 08 May 2026 02:57:45 GMT
 - request:
     method: get
     uri: http://api.weatherapi.com/v1/forecast.json?key=<WEATHER_API_KEY>&q=new-york-new-york-usa-united-states-of-america
@@ -85,7 +85,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Fri, 08 May 2026 01:30:21 GMT
+      - Fri, 08 May 2026 02:57:45 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -106,7 +106,7 @@ http_interactions:
       Cache-Control:
       - public, max-age=180
       X-Weatherapi-Qpm-Left:
-      - '999961'
+      - '999936'
       X-Cache:
       - MISS
       Cdn-Proxyver:
@@ -116,13 +116,13 @@ http_interactions:
       Cdn-Requestpullcode:
       - '200'
       Cdn-Cachedat:
-      - 05/08/2026 01:30:21
+      - 05/08/2026 02:56:20
       Cdn-Edgestorageid:
       - '1342'
       Cdn-Requestid:
-      - 3abbe32344bd231085564139dd9b58a2
+      - c0173ccaa7c0c15aa5bc6768b10f6ca8
       Cdn-Cache:
-      - MISS
+      - HIT
       Cdn-Status:
       - '200'
       Cdn-Requesttime:
@@ -130,8 +130,8 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: '{"location":{"name":"New York","region":"New York","country":"United
-        States of America","lat":40.7142,"lon":-74.0064,"tz_id":"America/New_York","localtime_epoch":1778203822,"localtime":"2026-05-07
-        21:30"},"current":{"last_updated_epoch":1778202900,"last_updated":"2026-05-07
-        21:15","temp_c":15.1,"temp_f":59.2,"is_day":0,"condition":{"text":"Clear","icon":"//cdn.weatherapi.com/weather/64x64/night/113.png"},"will_it_rain":0,"chance_of_rain":0,"will_it_snow":0,"chance_of_snow":0},"forecast":{"forecastday":[{"date":"2026-05-07","date_epoch":1778112000,"day":{"maxtemp_c":21.8,"maxtemp_f":71.2,"mintemp_c":10.1,"mintemp_f":50.2}}]}}'
-  recorded_at: Fri, 08 May 2026 01:30:21 GMT
+        States of America","lat":40.7142,"lon":-74.0064,"tz_id":"America/New_York","localtime_epoch":1778208976,"localtime":"2026-05-07
+        22:56"},"current":{"last_updated_epoch":1778208300,"last_updated":"2026-05-07
+        22:45","temp_c":14.4,"temp_f":57.9,"is_day":0,"condition":{"text":"Clear","icon":"//cdn.weatherapi.com/weather/64x64/night/113.png"},"will_it_rain":0,"chance_of_rain":0,"will_it_snow":0,"chance_of_snow":0},"forecast":{"forecastday":[{"date":"2026-05-07","date_epoch":1778112000,"day":{"maxtemp_c":21.8,"maxtemp_f":71.2,"mintemp_c":10.1,"mintemp_f":50.2}}]}}'
+  recorded_at: Fri, 08 May 2026 02:57:45 GMT
 recorded_with: VCR 6.4.0

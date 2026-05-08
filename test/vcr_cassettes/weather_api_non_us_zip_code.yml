@@ -19,7 +19,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Fri, 08 May 2026 01:38:05 GMT
+      - Fri, 08 May 2026 02:57:45 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -40,7 +40,7 @@ http_interactions:
       Cache-Control:
       - public, max-age=180
       X-Weatherapi-Qpm-Left:
-      - '999947'
+      - '999936'
       X-Cache:
       - MISS
       Cdn-Proxyver:
@@ -50,11 +50,11 @@ http_interactions:
       Cdn-Requestpullcode:
       - '200'
       Cdn-Cachedat:
-      - 05/08/2026 01:37:22
+      - 05/08/2026 02:56:20
       Cdn-Edgestorageid:
       - '1160'
       Cdn-Requestid:
-      - 15536722aefbfe5013298e9367fb0d00
+      - bf02c017762ced3c3998cbc0045de53a
       Cdn-Cache:
       - HIT
       Cdn-Status:
@@ -65,5 +65,5 @@ http_interactions:
       encoding: ASCII-8BIT
       string: '[{"id":5002401,"name":"Westminster","region":"London","country":"United
         Kingdom","lat":51.5,"lon":-0.14,"url":"westminster-london-united-kingdom"}]'
-  recorded_at: Fri, 08 May 2026 01:38:05 GMT
+  recorded_at: Fri, 08 May 2026 02:57:45 GMT
 recorded_with: VCR 6.4.0

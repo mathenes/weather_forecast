@@ -19,7 +19,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Fri, 08 May 2026 02:03:16 GMT
+      - Fri, 08 May 2026 02:57:45 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -30,7 +30,7 @@ http_interactions:
       - Accept-Encoding
       - Accept-Encoding
       Server:
-      - BunnyCDN-BR1-1342
+      - BunnyCDN-BR1-1160
       Cdn-Pullzone:
       - '93447'
       Cdn-Requestcountrycode:
@@ -40,7 +40,7 @@ http_interactions:
       Cache-Control:
       - public, max-age=180
       X-Weatherapi-Qpm-Left:
-      - '999937'
+      - '999936'
       X-Cache:
       - MISS
       Cdn-Proxyver:
@@ -50,13 +50,13 @@ http_interactions:
       Cdn-Requestpullcode:
       - '200'
       Cdn-Cachedat:
-      - 05/08/2026 02:03:16
+      - 05/08/2026 02:56:19
       Cdn-Edgestorageid:
       - '1160'
       Cdn-Requestid:
-      - d98aba5f5a3c76b92d19b9e9bd9e942a
+      - 6e11d364e4f0b9919df601ea2b61c2b2
       Cdn-Cache:
-      - EXPIRED
+      - HIT
       Cdn-Status:
       - '200'
       Cdn-Requesttime:
@@ -64,5 +64,5 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: '[{"id":3239001,"name":"Mexico 2000","region":"Chiapas","country":"Mexico","lat":15.39,"lon":-92.83,"url":"mexico-2000-chiapas-mexico"}]'
-  recorded_at: Fri, 08 May 2026 02:03:16 GMT
+  recorded_at: Fri, 08 May 2026 02:57:45 GMT
 recorded_with: VCR 6.4.0

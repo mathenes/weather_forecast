@@ -5,8 +5,8 @@ describe ExternalForecastApis::WeatherApiFetcher do
     before do
       @response = {
         temperature: {
-          c: 18.9,
-          f: 66.0
+          c: 16.1,
+          f: 61.0
         }
       }
     end
@@ -30,8 +30,8 @@ describe ExternalForecastApis::WeatherApiFetcher do
     before do
       @response = {
         temperature: {
-          c: 15.1,
-          f: 59.2
+          c: 14.4,
+          f: 57.9
         }
       }
     end
