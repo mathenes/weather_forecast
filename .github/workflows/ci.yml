@@ -67,7 +67,6 @@ jobs:
 
   test:
     runs-on: ubuntu-latest
-    environment: test
 
     # services:
     #  redis:
@@ -87,13 +86,13 @@ jobs:
       - name: Run tests
         env:
           RAILS_ENV: test
+          WEATHER_API_KEY: ${{ secrets.WEATHER_API_KEY }} 
           # RAILS_MASTER_KEY: ${{ secrets.RAILS_MASTER_KEY }}
           # REDIS_URL: redis://localhost:6379/0
         run: bin/rails test
 
   system-test:
     runs-on: ubuntu-latest
-    environment: test
 
     # services:
     #  redis:
@@ -113,6 +112,7 @@ jobs:
       - name: Run System Tests
         env:
           RAILS_ENV: test
+          WEATHER_API_KEY: ${{ secrets.WEATHER_API_KEY }} 
           # RAILS_MASTER_KEY: ${{ secrets.RAILS_MASTER_KEY }}
           # REDIS_URL: redis://localhost:6379/0
         run: bin/rails test:system
