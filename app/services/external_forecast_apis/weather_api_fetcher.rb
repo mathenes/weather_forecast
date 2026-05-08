@@ -28,7 +28,7 @@ module ExternalForecastApis
 
     def forecast_data
       selected_data = search.select { |el| el["country"].include? COUNTRY }
-      raise InvalidZipCodeError.new("No place found in the US for this ZIP CODE") if selected_data.empty?
+      raise InvalidZipCodeError if selected_data.empty?
 
       url = selected_data.first["url"]
       params[:query][:q] = url
