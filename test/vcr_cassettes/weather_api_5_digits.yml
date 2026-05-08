@@ -1,0 +1,141 @@
+---
+http_interactions:
+- request:
+    method: get
+    uri: http://api.weatherapi.com/v1/search.json?key=<WEATHER_API_KEY>&q=90210
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+      User-Agent:
+      - Ruby
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Fri, 08 May 2026 01:30:21 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Vary:
+      - Accept-Encoding
+      - Accept-Encoding
+      Server:
+      - BunnyCDN-BR1-1160
+      Cdn-Pullzone:
+      - '93447'
+      Cdn-Requestcountrycode:
+      - BR
+      Age:
+      - '319'
+      Cache-Control:
+      - public, max-age=180
+      X-Weatherapi-Qpm-Left:
+      - '999961'
+      X-Cache:
+      - HIT
+      X-Cache-Hits:
+      - '1'
+      Cdn-Proxyver:
+      - '1.52'
+      Cdn-Requestpullsuccess:
+      - 'True'
+      Cdn-Requestpullcode:
+      - '200'
+      Cdn-Cachedat:
+      - 05/08/2026 01:28:59
+      Cdn-Edgestorageid:
+      - '1341'
+      Cdn-Requestid:
+      - f7fc5a4ef1024134ce8b6eb01dc6981f
+      Cdn-Cache:
+      - HIT
+      Cdn-Status:
+      - '200'
+      Cdn-Requesttime:
+      - '0'
+    body:
+      encoding: ASCII-8BIT
+      string: '[{"id":4059708,"name":"Beverly Hills","region":"California","country":"United
+        States of America","lat":34.09,"lon":-118.41,"url":"beverly-hills-california-united-states-of-america"}]'
+  recorded_at: Fri, 08 May 2026 01:30:21 GMT
+- request:
+    method: get
+    uri: http://api.weatherapi.com/v1/forecast.json?key=<WEATHER_API_KEY>&q=beverly-hills-california-united-states-of-america
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+      User-Agent:
+      - Ruby
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Fri, 08 May 2026 01:30:21 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Vary:
+      - Accept-Encoding
+      - Accept-Encoding
+      Server:
+      - BunnyCDN-BR1-1160
+      Cdn-Pullzone:
+      - '93447'
+      Cdn-Requestcountrycode:
+      - BR
+      Age:
+      - '1091'
+      Cache-Control:
+      - public, max-age=180
+      X-Weatherapi-Qpm-Left:
+      - '999975'
+      X-Cache:
+      - HIT
+      X-Cache-Hits:
+      - '2'
+      Cdn-Proxyver:
+      - '1.52'
+      Cdn-Requestpullsuccess:
+      - 'True'
+      Cdn-Requestpullcode:
+      - '200'
+      Cdn-Cachedat:
+      - 05/08/2026 01:28:59
+      Cdn-Edgestorageid:
+      - '1159'
+      Cdn-Requestid:
+      - 5838a15fb5e66999c8052b12fb3f61c0
+      Cdn-Cache:
+      - HIT
+      Cdn-Status:
+      - '200'
+      Cdn-Requesttime:
+      - '0'
+    body:
+      encoding: ASCII-8BIT
+      string: '{"location":{"name":"Beverly Hills","region":"California","country":"United
+        States of America","lat":34.0736,"lon":-118.3994,"tz_id":"America/Los_Angeles","localtime_epoch":1778202647,"localtime":"2026-05-07
+        18:10"},"current":{"last_updated_epoch":1778202000,"last_updated":"2026-05-07
+        18:00","temp_c":18.9,"temp_f":66.0,"is_day":1,"condition":{"text":"Sunny","icon":"//cdn.weatherapi.com/weather/64x64/day/113.png"},"will_it_rain":0,"chance_of_rain":0,"will_it_snow":0,"chance_of_snow":0},"forecast":{"forecastday":[{"date":"2026-05-07","date_epoch":1778112000,"day":{"maxtemp_c":23.8,"maxtemp_f":74.8,"mintemp_c":12.2,"mintemp_f":54.0}}]}}'
+  recorded_at: Fri, 08 May 2026 01:30:21 GMT
+recorded_with: VCR 6.4.0
