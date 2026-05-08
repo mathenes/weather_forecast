@@ -1,0 +1,68 @@
+---
+http_interactions:
+- request:
+    method: get
+    uri: http://api.weatherapi.com/v1/search.json?key=<WEATHER_API_KEY>&q=11111
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+      User-Agent:
+      - Ruby
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Fri, 08 May 2026 15:01:20 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Vary:
+      - Accept-Encoding
+      - Accept-Encoding
+      Server:
+      - BunnyCDN-BR1-1341
+      Cdn-Pullzone:
+      - '93447'
+      Cdn-Requestcountrycode:
+      - BR
+      Age:
+      - '0'
+      Cache-Control:
+      - public, max-age=180
+      X-Weatherapi-Qpm-Left:
+      - '999918'
+      X-Cache:
+      - MISS
+      Cdn-Proxyver:
+      - '1.52'
+      Cdn-Requestpullsuccess:
+      - 'True'
+      Cdn-Requestpullcode:
+      - '200'
+      Cdn-Cachedat:
+      - 05/08/2026 15:01:20
+      Cdn-Edgestorageid:
+      - '1341'
+      Cdn-Requestid:
+      - 4c41bc32958f33dbb7ce1f96e5065d5c
+      Cdn-Cache:
+      - EXPIRED
+      Cdn-Status:
+      - '200'
+      Cdn-Requesttime:
+      - '0'
+    body:
+      encoding: ASCII-8BIT
+      string: "[]"
+  recorded_at: Fri, 08 May 2026 15:01:20 GMT
+recorded_with: VCR 6.4.0
