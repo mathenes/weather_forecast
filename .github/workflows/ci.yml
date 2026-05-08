@@ -86,7 +86,7 @@ jobs:
       - name: Run tests
         env:
           RAILS_ENV: test
-          WEATHER_API_KEY: ${{ secrets.WEATHER_API_KEY }} 
+          WEATHER_API_KEY: dummy
           # RAILS_MASTER_KEY: ${{ secrets.RAILS_MASTER_KEY }}
           # REDIS_URL: redis://localhost:6379/0
         run: bin/rails test
@@ -112,7 +112,7 @@ jobs:
       - name: Run System Tests
         env:
           RAILS_ENV: test
-          WEATHER_API_KEY: ${{ secrets.WEATHER_API_KEY }} 
+          WEATHER_API_KEY: dummy
           # RAILS_MASTER_KEY: ${{ secrets.RAILS_MASTER_KEY }}
           # REDIS_URL: redis://localhost:6379/0
         run: bin/rails test:system
