@@ -2,7 +2,7 @@
 http_interactions:
 - request:
     method: get
-    uri: http://api.weatherapi.com/v1/search.json?key=<WEATHER_API_KEY>&q=11111
+    uri: http://api.weatherapi.com/v1/search.json?days=3&key=<WEATHER_API_KEY>&q=11111
     body:
       encoding: US-ASCII
       string: ''
@@ -19,7 +19,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Fri, 08 May 2026 15:01:20 GMT
+      - Fri, 08 May 2026 20:02:59 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -40,7 +40,7 @@ http_interactions:
       Cache-Control:
       - public, max-age=180
       X-Weatherapi-Qpm-Left:
-      - '999918'
+      - '999864'
       X-Cache:
       - MISS
       Cdn-Proxyver:
@@ -50,13 +50,13 @@ http_interactions:
       Cdn-Requestpullcode:
       - '200'
       Cdn-Cachedat:
-      - 05/08/2026 15:01:20
+      - 05/08/2026 20:02:59
       Cdn-Edgestorageid:
-      - '1341'
+      - '1342'
       Cdn-Requestid:
-      - 4c41bc32958f33dbb7ce1f96e5065d5c
+      - '068fea46cba9d52d8c737d30194a0ee5'
       Cdn-Cache:
-      - EXPIRED
+      - MISS
       Cdn-Status:
       - '200'
       Cdn-Requesttime:
@@ -64,5 +64,5 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: "[]"
-  recorded_at: Fri, 08 May 2026 15:01:20 GMT
+  recorded_at: Fri, 08 May 2026 20:02:59 GMT
 recorded_with: VCR 6.4.0
