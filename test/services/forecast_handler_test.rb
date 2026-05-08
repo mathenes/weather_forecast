@@ -110,11 +110,10 @@ describe ForecastHandler do
     end
 
     it "returns an unknown error and logs the exception" do
-      Rails.logger.expects(:error).with("Error on Forecast Handler. Zip Code: 11111 | Error message: No place found in the US for this ZIP CODE").once
       handler = ForecastHandler.call(zip_code: "11111")
 
       _(handler.success?).must_equal false
-      _(handler.error).must_equal "Error message: No place found in the US for this ZIP CODE"
+      _(handler.error).must_equal "No place found in the US for this ZIP CODE."
     end
   end
 

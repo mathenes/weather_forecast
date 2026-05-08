@@ -21,7 +21,7 @@ describe ExternalForecastApis::WeatherApiFetcher do
     it "should raise an error for a non US ZIP CODE" do
       VCR.use_cassette("weather api non us zip code") do
         err = _ { ExternalForecastApis::WeatherApiFetcher.call("SW1") }.must_raise ExternalForecastApis::InvalidZipCodeError
-        _(err.message).must_equal "No place found in the US for this ZIP CODE"
+        _(err.message).must_equal "No place found in the US for this ZIP CODE."
       end
     end
   end
@@ -46,7 +46,7 @@ describe ExternalForecastApis::WeatherApiFetcher do
     it "should raise an error for a non US ZIP CODE" do
       VCR.use_cassette("weather api non us ZIP+4 codes") do
         err = _ { ExternalForecastApis::WeatherApiFetcher.call("90210-2000") }.must_raise ExternalForecastApis::InvalidZipCodeError
-        _(err.message).must_equal "No place found in the US for this ZIP CODE"
+        _(err.message).must_equal "No place found in the US for this ZIP CODE."
       end
     end
   end
