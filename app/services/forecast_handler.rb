@@ -20,7 +20,7 @@ class ForecastHandler
     check_invalid_params
 
     ServiceResult.success(retrieve_data)
-  rescue InvalidDataError => e
+  rescue InvalidDataError, ExternalForecastApis::InvalidZipCodeError => e
     ServiceResult.failure(e.message)
   rescue Net::OpenTimeout, Net::ReadTimeout => e
     Rails.logger.error("Timeout Error on Forecast Fetcher. Zip Code: #{zip_code} | Error message: #{e.message}")

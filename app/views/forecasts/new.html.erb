@@ -1,0 +1,15 @@
+<% content_for :title, "New forecast fetch" %>
+
+<div class="md:w-2/3 w-full">
+  <h1 class="font-bold text-4xl">Forecast</h1>
+
+  <%= render "form" %>
+
+  <div id="forecast_result">
+    <% if @forecast_error.present? %>
+      <div id="error_explanation" class="bg-red-50 text-red-500 px-3 py-2 font-medium rounded-md mb-3">
+        <p><%= @forecast_error %></p>
+      </div>
+    <% end %>
+  </div>
+</div>
