@@ -45,9 +45,6 @@ class ForecastHandler
     "forecast:#{zip_code}"
   end
 
-  # TODO: handle error
-  # {"error" => {"code" => 1006, "message" => "No matching location found."}}
-  # Do NOT cache error states
   def retrieve_data
     from_cache = true
     data = Rails.cache.fetch(cache_key, expires_in: CACHE_EXPIRATION_TIME) do
