@@ -63,4 +63,5 @@ group :test do
   gem "selenium-webdriver"
   gem "vcr"
   gem "webmock"
+  gem "mocha"
 end
