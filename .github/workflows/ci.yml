@@ -67,6 +67,7 @@ jobs:
 
   test:
     runs-on: ubuntu-latest
+    environment: test
 
     # services:
     #  redis:
@@ -92,6 +93,7 @@ jobs:
 
   system-test:
     runs-on: ubuntu-latest
+    environment: test
 
     # services:
     #  redis:
