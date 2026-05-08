@@ -2,7 +2,7 @@
 http_interactions:
 - request:
     method: get
-    uri: http://api.weatherapi.com/v1/search.json?key=<WEATHER_API_KEY>&q=SW1
+    uri: http://api.weatherapi.com/v1/search.json?days=3&key=<WEATHER_API_KEY>&q=SW1
     body:
       encoding: US-ASCII
       string: ''
@@ -19,7 +19,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Fri, 08 May 2026 02:57:45 GMT
+      - Fri, 08 May 2026 20:04:50 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -30,7 +30,7 @@ http_interactions:
       - Accept-Encoding
       - Accept-Encoding
       Server:
-      - BunnyCDN-BR1-1160
+      - BunnyCDN-BR1-1341
       Cdn-Pullzone:
       - '93447'
       Cdn-Requestcountrycode:
@@ -40,7 +40,7 @@ http_interactions:
       Cache-Control:
       - public, max-age=180
       X-Weatherapi-Qpm-Left:
-      - '999936'
+      - '999864'
       X-Cache:
       - MISS
       Cdn-Proxyver:
@@ -50,13 +50,13 @@ http_interactions:
       Cdn-Requestpullcode:
       - '200'
       Cdn-Cachedat:
-      - 05/08/2026 02:56:20
+      - 05/08/2026 20:04:50
       Cdn-Edgestorageid:
-      - '1160'
+      - '1159'
       Cdn-Requestid:
-      - bf02c017762ced3c3998cbc0045de53a
+      - 8ee083aa9422f6c1005f2976494df5ed
       Cdn-Cache:
-      - HIT
+      - MISS
       Cdn-Status:
       - '200'
       Cdn-Requesttime:
@@ -65,5 +65,5 @@ http_interactions:
       encoding: ASCII-8BIT
       string: '[{"id":5002401,"name":"Westminster","region":"London","country":"United
         Kingdom","lat":51.5,"lon":-0.14,"url":"westminster-london-united-kingdom"}]'
-  recorded_at: Fri, 08 May 2026 02:57:45 GMT
+  recorded_at: Fri, 08 May 2026 20:04:50 GMT
 recorded_with: VCR 6.4.0

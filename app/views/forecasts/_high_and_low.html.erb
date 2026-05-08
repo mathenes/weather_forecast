@@ -1,0 +1,20 @@
+<div class="flex justify-between px-3" data-testid=<%= "high_and_low_#{forecast_index}" %>>
+  <div class="border-r border-dashed pr-2">
+    High
+    <div data-testid="maxtemp_c">
+      <%= maxtemp_c %>°C
+    </div>
+    <div data-testid="maxtemp_f">
+      <%= maxtemp_f %>°F
+    </div>
+  </div>
+  <div class="ml-2">
+    Low
+    <div data-testid="mintemp_c">
+      <%= mintemp_c %>°C
+    </div>
+    <div data-testid="mintemp_f">
+      <%= mintemp_f %>°F
+    </div>
+  </div>
+</div>

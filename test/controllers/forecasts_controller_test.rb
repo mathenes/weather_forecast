@@ -2,33 +2,69 @@ require "test_helper"
 
 class ForecastsControllerTest < ActionDispatch::IntegrationTest
   describe ForecastsController do
-    it "should get new" do
+    before do
+      Rails.cache.clear
+    end
+
+    it "should show new page" do
       get new_forecast_url
       assert_response :success
     end
 
-    it "should fetch forecast with a 5 digits code" do
-      VCR.use_cassette("weather api 5 digits") do
-        post forecasts_url, params: { zip_code: "90210" }, as: :turbo_stream
+    describe "when cache miss" do
+      it "should fetch forecast with a 5 digits code" do
+        VCR.use_cassette("weather api 5 digits") do
+          post forecasts_url, params: { zip_code: "90210" }, as: :turbo_stream
+        end
+
+        assert_response :success
+        expect(response.content_type).must_equal "text/vnd.turbo-stream.html; charset=utf-8"
+        expect(response.body).must_match(/turbo-stream action="replace" target="forecast_result"/)
+        expect(response.body).must_match("(Not Cached)")
       end
 
-      assert_response :success
-      expect(response.content_type).must_equal "text/vnd.turbo-stream.html; charset=utf-8"
-      expect(response.body).must_match(/turbo-stream action="replace" target="forecast_result"/)
-      expect(response.body).must_match(/16.1°C/)
-      expect(response.body).must_match(/61.0°F/)
+      it "should fetch forecast with ZIP plus 4 codes" do
+        VCR.use_cassette("weather api ZIP+4 codes") do
+          post forecasts_url, params: { zip_code: "10118-0110" }, as: :turbo_stream
+        end
+
+        assert_response :success
+        expect(response.content_type).must_equal "text/vnd.turbo-stream.html; charset=utf-8"
+        expect(response.body).must_match(/turbo-stream action="replace" target="forecast_result"/)
+        expect(response.body).must_match("(Not Cached)")
+      end
     end
 
-    it "should fetch forecast with ZIP plus 4 codes" do
-      VCR.use_cassette("weather api ZIP+4 codes") do
-        post forecasts_url, params: { zip_code: "10118-0110" }, as: :turbo_stream
+    describe "when cache hit" do
+      it "should fetch forecast with a 5 digits code" do
+        VCR.use_cassette("weather api 5 digits") do
+          post forecasts_url, params: { zip_code: "90210" }, as: :turbo_stream
+        end
+
+        VCR.use_cassette("weather api 5 digits") do
+          post forecasts_url, params: { zip_code: "90210" }, as: :turbo_stream
+        end
+
+        assert_response :success
+        expect(response.content_type).must_equal "text/vnd.turbo-stream.html; charset=utf-8"
+        expect(response.body).must_match(/turbo-stream action="replace" target="forecast_result"/)
+        expect(response.body).must_match("(Cached)")
       end
 
-      assert_response :success
-      expect(response.content_type).must_equal "text/vnd.turbo-stream.html; charset=utf-8"
-      expect(response.body).must_match(/turbo-stream action="replace" target="forecast_result"/)
-      expect(response.body).must_match(/14.4°C/)
-      expect(response.body).must_match(/57.9°F/)
+      it "should fetch forecast with ZIP plus 4 codes" do
+        VCR.use_cassette("weather api ZIP+4 codes") do
+          post forecasts_url, params: { zip_code: "10118-0110" }, as: :turbo_stream
+        end
+
+        VCR.use_cassette("weather api ZIP+4 codes") do
+          post forecasts_url, params: { zip_code: "10118-0110" }, as: :turbo_stream
+        end
+
+        assert_response :success
+        expect(response.content_type).must_equal "text/vnd.turbo-stream.html; charset=utf-8"
+        expect(response.body).must_match(/turbo-stream action="replace" target="forecast_result"/)
+        expect(response.body).must_match("(Cached)")
+      end
     end
 
     it "should handle empty zip code" do

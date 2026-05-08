@@ -4,10 +4,18 @@ describe ExternalForecastApis::WeatherApiFetcher do
   describe "with 5 digits code" do
     before do
       @response = {
+        name: "Beverly Hills",
+        region: "California",
         temperature: {
-          c: 16.1,
-          f: 61.0
-        }
+          c: 18.9,
+          f: 66.0
+        },
+        date: "2026-05-08 | 13:03",
+        forecast: [
+          { date: "2026-05-08", maxtemp_c: 22.1, maxtemp_f: 71.8, mintemp_c: 14.7, mintemp_f: 58.5 },
+          { date: "2026-05-09", maxtemp_c: 25.5, maxtemp_f: 78.0, mintemp_c: 16.8, mintemp_f: 62.2 },
+          { date: "2026-05-10", maxtemp_c: 27.3, maxtemp_f: 81.1, mintemp_c: 17.4, mintemp_f: 63.2 }
+        ]
       }
     end
 
@@ -29,10 +37,18 @@ describe ExternalForecastApis::WeatherApiFetcher do
   describe "with ZIP plus 4 codes" do
     before do
       @response = {
+        name: "New York",
+        region: "New York",
         temperature: {
-          c: 14.4,
-          f: 57.9
-        }
+          c: 15.6,
+          f: 60.1
+        },
+        date: "2026-05-08 | 16:03",
+        forecast: [
+          { date: "2026-05-08", maxtemp_c: 19.3, maxtemp_f: 66.7, mintemp_c: 8.1, mintemp_f: 46.6 },
+          { date: "2026-05-09", maxtemp_c: 14.7, maxtemp_f: 58.5, mintemp_c: 11.7, mintemp_f: 53.1 },
+          { date: "2026-05-10", maxtemp_c: 22.0, maxtemp_f: 71.5, mintemp_c: 11.9, mintemp_f: 53.4 }
+        ]
       }
     end
 

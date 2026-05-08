@@ -11,15 +11,47 @@
   </h1>
 
   <div class="my-2 p-2 bg-gray-50 rounded-md">
-    <h2 class="text-2xl">
-      Temperature
-    </h2>
-    <div class="flex mt-2">
-      <div class="mr-4">
-        <%= @forecast_data.dig(:temperature, :c) %>°C
+    <div>
+      <h2 class="text-2xl">
+        Location and Region
+      </h2>
+      <div class="flex mt-2">
+        <div class="mr-4" data-testid="location_and_region">
+          <%= @forecast_data.dig(:name) %>, <%= @forecast_data.dig(:region) %>
+        </div>
       </div>
-      <div>
-        <%= @forecast_data.dig(:temperature, :f) %>°F
+    </div>
+    <div class="mt-2" data-testid="current_temp">
+      <h2 class="text-2xl">
+        Current Temperature (<%= @forecast_data.dig(:date) %>)
+      </h2>
+      <div class="flex mt-2">
+        <div class="mr-4 bg-orange-200 p-1 content-center">
+          <div data-testid="current_temp_c">
+            <%= @forecast_data.dig(:temperature, :c) %>°C
+          </div>
+          <div data-testid="current_temp_f">
+            <%= @forecast_data.dig(:temperature, :f) %>°F
+          </div>
+        </div>
+        <%= render "high_and_low", maxtemp_c: @forecast_data.dig(:forecast)[0][:maxtemp_c], maxtemp_f: @forecast_data.dig(:forecast)[0][:maxtemp_f],
+          mintemp_c: @forecast_data.dig(:forecast)[0][:mintemp_c], mintemp_f: @forecast_data.dig(:forecast)[0][:mintemp_f], forecast_index: 0 %>
+      </div>
+    </div>
+    <div class="mt-2" data-testid="forecast">
+      <h2 class="text-2xl">
+        Extended Forecast
+      </h2>
+      <div class="flex mt-2">
+        <% @forecast_data.dig(:forecast)[1..-1].each_with_index do |forecast, index| %>
+          <div class="border-x border-dashed">
+            <div class="border-b border-dashed flex justify-center">
+              <%= forecast[:date] %>
+            </div>
+            <%= render "high_and_low", maxtemp_c: forecast[:maxtemp_c], maxtemp_f: forecast[:maxtemp_f],
+              mintemp_c: forecast[:mintemp_c], mintemp_f: forecast[:mintemp_f], forecast_index: index %>
+          </div>
+        <% end %>
       </div>
     </div>
   </div>
