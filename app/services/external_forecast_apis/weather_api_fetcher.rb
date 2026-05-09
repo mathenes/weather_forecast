@@ -28,6 +28,8 @@ module ExternalForecastApis
       forecast_data
     end
 
+    private
+
     def forecast_data
       selected_data = search.select { |el| el["country"].include? COUNTRY }
       raise InvalidZipCodeError if selected_data.empty?
@@ -37,8 +39,6 @@ module ExternalForecastApis
 
       formatted_data(forecast)
     end
-
-    private
 
     def forecast
       self.class.get("/forecast.json", params)
