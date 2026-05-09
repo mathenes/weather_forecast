@@ -23,7 +23,7 @@ Weather forecast is a Rails application that retrieves forecast data by US ZIP c
    bundle install
    ```
 
-## Configuração
+## Configuration
 
 ### Environment Variables
 
