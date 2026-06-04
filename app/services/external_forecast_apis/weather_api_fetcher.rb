@@ -25,7 +25,7 @@ module ExternalForecastApis
     end
 
     def call
-      forecast_data
+      WeatherApiParser.parse(forecast_data)
     end
 
     private
@@ -37,7 +37,7 @@ module ExternalForecastApis
       url = selected_data.first["url"]
       params[:query][:q] = url
 
-      WeatherApiParser.parse(forecast)
+      forecast
     end
 
     def forecast

@@ -68,6 +68,32 @@ class ForecastsTest < ApplicationSystemTestCase
       end
     end
 
+    describe "when no data from API" do
+      before do
+        ExternalForecastApis::WeatherApiFetcher.any_instance.stubs(:forecast_data).returns(nil)
+      end
+
+      it "shows the page with no data" do
+        visit new_forecast_path
+        fill_in "Zip code", with: "90210"
+        click_on "Fetch"
+
+        assert_selector "#forecast_result h1", text: "(Not Cached)"
+        assert_selector "#forecast_result h1", text: "Results"
+
+        assert_selector "#forecast_result h2", text: "Location and Region"
+        assert_selector "[data-testid='location_and_region']", text: ""
+
+        assert_selector "#forecast_result h2", text: "Current Temperature "
+        assert_selector "[data-testid='current_temp_c']", text: ""
+        assert_selector "[data-testid='current_temp_f']", text: ""
+        assert_selector "[data-testid='current_temp'] [data-testid='high_and_low_0'] [data-testid='maxtemp_c']", text: ""
+        assert_selector "[data-testid='current_temp'] [data-testid='high_and_low_0'] [data-testid='maxtemp_f']", text: ""
+        assert_selector "[data-testid='current_temp'] [data-testid='high_and_low_0'] [data-testid='mintemp_c']", text: ""
+        assert_selector "[data-testid='current_temp'] [data-testid='high_and_low_0'] [data-testid='mintemp_f']", text: ""
+      end
+    end
+
     it "handles missing Zip Code" do
       visit new_forecast_path
       click_on "Fetch"
