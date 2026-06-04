@@ -205,6 +205,8 @@ This service is the orchestrator. As mentioned before, I developed it thinking a
 
 The `external_api_fetcher` param uses `ExternalForecastApis::WeatherApiFetcher` by default.
 
+To keep responsibilities separated, data parsing is handled by `WeatherApiParser`, so the fetcher remains focused on API communication. All parsers inherit from `BaseApiParser`, which enforces a shared output structure and a consistent API contract.
+
 The handler is where the user data is normalized and validated. It is also where the error handling and caching logic are implemented.
 
 I created custom error classes to better control the error handling flow and improve readability.
